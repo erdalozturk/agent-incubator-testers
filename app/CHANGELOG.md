@@ -6,14 +6,14 @@
 - Preview and save a local backup. Restore a verified copy to a new folder from Settings or use the launcher’s restore command if your office cannot start.
 - Review or discard individual saved drafts in Manager, even after a session leaves. Export a local date range in Accounting with usage estimates and manual payments on separate CSV rows.
 - Follow each employee across sessions in History. Open a dossier, compare recorded hours and delegated work, or revisit a day in the journal.
-- Primary Codex sessions keep their desks while idle for up to 30 minutes after the last turn activity, including work from before startup. Idle time adds no worked hours.
+- Incubator checks active Codex desktop turns before filling the 12 primary slots at startup. Primary sessions keep idle desks for up to 30 minutes after the last turn activity. See session counts in Office settings → Sessions.
 - Review and edit a handover in Manager. Queue it in Codex, copy a brief or open a desktop draft on Windows. You decide when to send it and whether to archive the original chat after the successor starts.
 - Finishing or cancelling a staged refresh now removes its saved handover and session snapshot from this browser.
 - Compare observed tokens by hour, day, project, employee and model in Accounting. Review the rates behind each USD estimate and track manual payments and a monthly budget separately.
 - Accounting checks public price pages for relevant providers. Set INCUBATOR_NO_PRICE_CHECK=1 before starting to use offline rates only.
 - Accounting expires old usage even after disconnecting sources. Removing a payment from an outdated tab cannot remove a newer payment in its place.
 - Coworkers build friendships through regular breaks. Even best friends randomly choose from all unlocked gestures or enjoy a quiet break. Existing scores adjust to their shared history. Visit the Manager, Accountant and Janitor in their rooms and customize their appearance.
-- Incubator checks dashboard files during setup and launch. Future standalone updates stage the build and prepare its tools before advancing the checkout.
+- Use the power button beside the feed to stop the office and recorder across all tabs. Codex and Claude keep running. Start Incubator again with your launcher.
 
 ## 0.17.0
 

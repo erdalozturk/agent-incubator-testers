@@ -262,6 +262,18 @@ def tail_info(path, provider, size, cwd="", child=None):
             k = p.get("type")
             # Long turns can push task_started out of the bounded tail.
             # Only structured agent work renews the activity window.
+            item = p.get("item") if kind == "event_msg" and k == "item_completed" else None
+            if isinstance(item, dict):
+                # Desktop can finish an item after the start has left the tail.
+                # Only inspect its structured category and phase, never its text.
+                category = item.get("type")
+                if category == "AgentMessage" and item.get("phase") == "final_answer":
+                    out["working_at"] = 0
+                    out["completed_at"] = t
+                elif (category in ("Reasoning", "CommandExecution", "McpToolCall", "FileChange", "WebSearch")
+                      or (category == "AgentMessage" and item.get("phase") == "commentary")):
+                    out["working_at"] = t
+                    out["completed_at"] = 0
             if kind == "response_item" or (kind == "event_msg" and k == "agent_message"):
                 assistant = kind == "event_msg" or (k == "message" and p.get("role") == "assistant")
                 if assistant and p.get("phase") == "final_answer":
@@ -348,6 +360,7 @@ class SessionIndex:
         self.claude_tasks = {}
         self.child_ids = OrderedDict()
         self.past_titles = OrderedDict()
+        self.turn_probes = OrderedDict()
         self.path_time = 0
         self.stop = threading.Event()
         self.thread = None
@@ -751,6 +764,28 @@ class SessionIndex:
             ]
         return overview(jobs, time.time())
 
+    def codex_turn(self, ident, path, stat):
+        """Prime the first feed without waiting behind the historical usage scan."""
+        signature = (path, stat.st_mtime_ns, stat.st_size)
+        with self.lock:
+            job = self.jobs.get(("Codex", ident))
+            if job and job["path"] == path and job["mtime"] == stat.st_mtime_ns and job["size"] == stat.st_size:
+                return {} if job["read_error"] else job["tail"]
+            if signature in self.turn_probes:
+                return self.turn_probes[signature]
+        try:
+            tail = tail_info(path, "Codex", stat.st_size)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError, RecursionError):
+            return {}
+        turn = {key: tail.get(key, 0) for key in (
+            "working_at", "completed_at", "turn_start", "turn_end", "last_event"
+        )}
+        with self.lock:
+            self.turn_probes[signature] = turn
+            while len(self.turn_probes) > 64:
+                self.turn_probes.popitem(last=False)
+        return turn
+
     def metrics(
         self,
         provider,
@@ -871,6 +906,8 @@ class SessionIndex:
 
     def retain(self, sources):
         with self.lock:
+            if "Codex" not in sources:
+                self.turn_probes.clear()
             if "Claude" not in sources:
                 self.claude_tasks.clear()
                 self.child_ids.clear()

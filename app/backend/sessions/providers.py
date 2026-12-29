@@ -8,6 +8,7 @@ import re
 import sqlite3
 import time
 from contextlib import closing
+from itertools import islice
 
 from backend.sessions import claude_children, session_health
 from backend.sessions.metadata import project_name, timestamp
@@ -394,7 +395,71 @@ def codex_presence(health, now, updated, intern):
             and 0 <= now - last < session_health.CODEX_DESK_SECONDS):
         health["state_since"] = last + session_health.CODEX_ACTIVE_SECONDS if active else last
         return "idle", last, "Idle inferred from recent Codex turn activity"
+    if health["index_error"] or not health["index_available"]:
+        return "recent", updated, "Codex history · local session log unavailable"
     return "recent", updated, "Codex history · no active turn detected"
+
+
+def desktop_threads(home):
+    # Lock files are hints for finding older open threads, never proof of work.
+    try:
+        with os.scandir(home / "thread-writer-locks") as entries:
+            return {entry.name[:-5] for entry in islice(entries, 256)
+                    if re.fullmatch(r"[a-fA-F0-9-]{36}\.lock", entry.name)
+                    and entry.is_file(follow_symlinks=False)}
+    except OSError:
+        return set()
+
+
+def primary_threads(con, fields, spawn, name_column, home, now, sessions):
+    cutoff = int(now - CHILD_WINDOW)
+    writers = desktop_threads(home)
+    eligible = f"archived=0 AND NOT ({spawn}) AND (title IS NULL OR title!='Guardian review')"
+    base = con.execute(
+        f"""SELECT {fields} FROM threads WHERE {eligible} AND updated_at>? AND (
+            title NOT IN ('Guardian review','New chat')
+            OR ((title IS NULL OR title = 'New chat') AND
+                TRIM({name_column}) NOT IN ('', 'Guardian review', 'New chat'))
+        ) ORDER BY updated_at DESC,id LIMIT 12""", (cutoff,)
+    ).fetchall()
+    # The database can lag a resumed desktop rollout. Check open writers
+    # and a bounded set of recent rows before applying the 12-thread cap.
+    candidates = {}
+    if writers:
+        marks = ",".join("?" for _ in writers)
+        for row in con.execute(
+            f"SELECT {fields} FROM threads WHERE {eligible} AND id IN ({marks}) ORDER BY updated_at DESC LIMIT 32",
+            tuple(writers),
+        ):
+            candidates[row[0]] = row
+    for row in con.execute(
+        f"SELECT {fields} FROM threads WHERE {eligible} AND updated_at>? ORDER BY updated_at DESC,id LIMIT 64",
+        (cutoff,),
+    ):
+        candidates[row[0]] = row
+    probes = []
+    for ident, row in candidates.items():
+        path = codex_path(row[5], home, False)
+        if not path or not path.is_file():
+            continue
+        try:
+            stat = path.stat()
+        except (OSError, ValueError):
+            continue
+        if ident in writers or stat.st_mtime > now - session_health.CODEX_DESK_SECONDS:
+            probes.append((ident, path, stat))
+    probes.sort(key=lambda x: (x[0] in writers, x[2].st_mtime_ns), reverse=True)
+    turns, ranked = {}, []
+    for ident, path, stat in probes[:24]:
+        turn = sessions.codex_turn(ident, path, stat)
+        work = turn.get("working_at")
+        last = work or turn.get("completed_at") or turn.get("turn_end")
+        if last and 0 <= now - last < session_health.CODEX_DESK_SECONDS:
+            turns[ident] = turn
+            ranked.append((bool(work and now - work < session_health.CODEX_ACTIVE_SECONDS), last, ident))
+    # A placeholder or an old database row needs a real turn to qualify.
+    promoted = [candidates[ident] for _, _, ident in sorted(ranked, reverse=True)]
+    return (promoted + [r for r in base if r[0] not in turns])[:12], turns
 
 
 def read_codex(now, sessions, *, archived=None):
@@ -415,15 +480,7 @@ def read_codex(now, sessions, *, archived=None):
         # team of children displace its parent. Validate every spawn in Python.
         spawn = f"""coalesce({source_column},'') LIKE '%"thread_spawn"%'"""
         cutoff = int(now - CHILD_WINDOW)
-        main = con.execute(
-            f"""SELECT {fields} FROM threads
-            WHERE archived=0 AND updated_at>? AND NOT ({spawn}) AND (
-                title NOT IN ('Guardian review','New chat')
-                OR ((title IS NULL OR title = 'New chat') AND
-                    TRIM({name_column}) NOT IN ('', 'Guardian review', 'New chat'))
-            )
-            ORDER BY updated_at DESC,id LIMIT 12""", (cutoff,)
-        ).fetchall()
+        main, turns = primary_threads(con, fields, spawn, name_column, db.parent, now, sessions)
         children = con.execute(
             f"""SELECT {fields} FROM threads WHERE updated_at>? AND ({spawn})
                 AND (title IS NULL OR title!='Guardian review')
@@ -444,7 +501,7 @@ def read_codex(now, sessions, *, archived=None):
         for ident, title, cwd, updated, created, rollout, reported, _, _, name, _, is_archived in rows:
             display = session_name(name) or legacy.get(ident)
             intern = details.get(ident, {})
-            if title in (None, "New chat") and not intern and not display:
+            if title in (None, "New chat") and not intern and not display and ident not in turns:
                 continue
             task = str(title or "")
             if intern and not session_name(task):
@@ -473,6 +530,11 @@ def read_codex(now, sessions, *, archived=None):
                 reported_tokens=reported,
                 cwd=cwd,
             )
+            if ident in turns and not health["index_error"] and not health["log_activity"]:
+                turn = turns[ident]
+                for key in ("working_at", "completed_at", "turn_start", "turn_end"):
+                    health[key] = turn.get(key, 0)
+                health["log_activity"] = turn.get("last_event", 0)
             state, observed, evidence = codex_presence(health, now, timestamp(updated), intern)
             result.append(
                 {

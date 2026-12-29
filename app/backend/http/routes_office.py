@@ -28,12 +28,26 @@ def post_updates(self, rec, updates, raw):
 def post_stop(self, rec, updates, raw):
     if not hasattr(self.server, "stop_key"):
         return self.send_error(404)
+    key = self.headers["X-Incubator-Recorder"]
+    if key == "dashboard-stop":
+        # Only the local dashboard may confirm the instance it opened.
+        # The launcher's private key never goes to a browser.
+        if (self.headers.get("Origin") != "http://" + self.headers["Host"]
+                or self.headers.get("Sec-Fetch-Site") != "same-origin"):
+            return self.send_error(403)
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            if not 0 < size <= 256:
+                return self.send_error(413)
+            request = json.loads(self.rfile.read(size))
+        except (ValueError, RecursionError):
+            return self.send_error(400)
+        if request != {"action": "stop", "instance": self.server.instance}:
+            return self.send_error(403)
+    elif not key.isascii() or not secrets.compare_digest(key, self.server.stop_key):
+        return self.send_error(403)
     if updates and updates.snapshot()["phase"] in ("installing", "restarting"):
         return self.send_error(409)
-    if not secrets.compare_digest(
-        self.headers["X-Incubator-Recorder"], self.server.stop_key
-    ):
-        return self.send_error(403)
     if self.server.services and not self.server.services.helpers.cleaner.begin_stop():
         return self.send_error(409)
     self.json_reply({"stopping": True})

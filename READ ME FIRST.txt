@@ -1,12 +1,12 @@
-INCUBATOR   /   1.0.0 RC5 r2   /   PUBLIC PLAYTEST
+INCUBATOR   /   1.0.0 RC6   /   PUBLIC PLAYTEST
 
 Extract the entire ZIP into a new folder. Keep the app and windows folders
 beside the launchers. No GitHub access, plugin installation or API key is
-needed. The app shows version 1.0.0 internally. This is candidate 5.
+needed. The app shows version 1.0.0 internally. This is candidate 6.
 
 UPDATING FROM RC4 OR RC5
 Stop the old office first using its Stop launcher. Closing the browser
-leaves the old version running. Start RC5 r2 from its new folder, then
+leaves the old version running. Start RC6 from its new folder, then
 refresh the tab. Your tester profile carries over at the same address.
 
 WINDOWS
@@ -24,7 +24,9 @@ FIRST LAUNCH
 Missing Python and Node runtimes are downloaded and verified on first use.
 Windows also prepares Git if needed. Allow a few minutes. If the browser
 doesn't open, visit http://127.0.0.1:8774/ on this computer.
-Closing the tab leaves the local recorder running. Use Stop to exit.
+Click the power button beside the local feed and confirm Stop Incubator
+to close the office and recorder in all tabs. Codex and Claude keep
+running. Simply closing the tab leaves the recorder running.
 After a reboot, use Start again. Keep this folder while you are testing.
 
 TRY IT
@@ -42,7 +44,8 @@ For file or database errors, check free space and folder permissions.
 Keep your office data and backups intact. Never share server.json.
 
 CODEX DESKS
-Enable Codex in Office settings > Sessions and allow a few refreshes.
+Enable Codex in Office settings > Sessions. Save, then reopen Sessions
+to see counts for working, idle and historical chats and missing logs.
 Try a local task already running at startup. Search for Codex under All
 projects. Primary sessions stay at a desk after a turn finishes. They go
 Idle at completion or after five quiet minutes. New work brings them back
@@ -66,7 +69,7 @@ Some preferences also live in your browser. Keep using the same browser.
 
 FEEDBACK
 Open an issue with your OS, browser, what you tried,
-what you expected and what happened. Include RC5 r2 in your report.
+what you expected and what happened. Include RC6 in your report.
 Please redact private text in screenshots. Do not send logs or backups.
 
 https://github.com/erdalozturk/agent-incubator-testers/issues

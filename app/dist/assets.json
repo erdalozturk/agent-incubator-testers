@@ -1,6 +1,6 @@
 {
   "client/src/app/shell/Dashboard.tsx": {
-    "file": "assets/Dashboard-B1LKEKLS.js",
+    "file": "assets/Dashboard-YmjSifgp.js",
     "name": "Dashboard",
     "src": "client/src/app/shell/Dashboard.tsx",
     "isDynamicEntry": true,
@@ -12,7 +12,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-CSlaoNlt.js",
+    "file": "assets/index-DKC5jRpu.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -20,7 +20,7 @@
       "client/src/app/shell/Dashboard.tsx"
     ],
     "css": [
-      "assets/index-B0O6eQeJ.css"
+      "assets/index-GC6Zm9f8.css"
     ],
     "assets": [
       "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2"
