@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-echo Incubator 1.0.0 RC4
+echo Incubator 1.0.0 RC5
 if not defined LOCALAPPDATA goto failed
 set "action="
 if "%~1"=="open" set "action=open"

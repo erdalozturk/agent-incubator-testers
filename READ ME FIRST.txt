@@ -1,14 +1,19 @@
-INCUBATOR   /   1.0.0 RC4   /   PUBLIC PLAYTEST   /   LAUNCHER REVISION 2
+INCUBATOR   /   1.0.0 RC5   /   PUBLIC PLAYTEST
 
 Extract the entire ZIP into a new folder. Keep the app and windows folders
 beside the launchers. No GitHub access, plugin installation or API key is
-needed. The app shows version 1.0.0 internally. This is candidate 4.
+needed. The app shows version 1.0.0 internally. This is candidate 5.
+
+UPDATING FROM RC4
+Stop the old office first using its Stop launcher. Closing the browser
+leaves the old version running. Start RC5 from its new folder and refresh
+the tab. Your RC4 tester profile carries over at the same address.
 
 WINDOWS
 Double-click Start Incubator.cmd. To shut down, use Stop Incubator.cmd.
-The new launchers use Python directly. If the previous download showed
+The launchers use Python directly. If the previous download showed
 an unsigned office.ps1 error, use the new folder and leave PowerShell
-settings unchanged. Your existing RC4 tester profile carries over.
+settings unchanged.
 
 MACOS AND LINUX
 In Terminal, change to this folder and run sh ./start.sh
@@ -29,6 +34,15 @@ TRY IT
    Watch the desk, open Workforce and try a decoration or shared break.
 3. Check the replay, then stop and start again. Did your choices survive?
 
+CODEX DESKS
+Enable Codex in Office settings > Sessions and allow a few refreshes.
+Try a local task already running at startup. Search for Codex under All
+projects. Primary sessions stay at a desk after a turn finishes. They go
+Idle at completion or after five quiet minutes. New work brings them back
+to Working. After 30 minutes without turn activity they move to History.
+Idle time adds no worked hours. Detected means the database was found.
+The office also needs recent local turn events to show an active desk.
+
 PRIVACY
 This build uses its own office and browser address. Selecting sources
 allows reading real local task metadata, parts of logs and Git history.
@@ -45,7 +59,7 @@ Some preferences also live in your browser. Keep using the same browser.
 
 FEEDBACK
 Open an issue with your OS, browser, what you tried,
-what you expected and what happened. Include RC4 in your report.
+what you expected and what happened. Include RC5 in your report.
 Please redact private text in screenshots. Do not send logs or backups.
 
 https://github.com/erdalozturk/agent-incubator-testers/issues

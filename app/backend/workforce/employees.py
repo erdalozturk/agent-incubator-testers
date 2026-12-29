@@ -354,9 +354,9 @@ def archive_safe(a):
         return False
     if a["provider"] == "Claude":
         return a["state"] == "idle"
-    # Codex also reports long, quiet turns as recent. Require an actual finish.
+    # Quiet turns can also be idle or historical. Require an actual finish.
     completed = health.get("completed_at") or 0
-    return (a["state"] == "recent" and completed > 0
+    return (a["state"] in ("idle", "recent") and completed > 0
             and completed >= max(health.get("turn_start") or 0, health.get("last_prompt") or 0))
 
 
@@ -430,13 +430,17 @@ def handoff_choices(c, primary, prev, now):
                 continue
         choices[sid] = row["employee"]
     # Once verified, the link survives log indexing gaps and server restarts.
-    for sid, employee in c.execute("select successor,employee from employee_handoffs where successor is not null"):
+    predecessors = set()
+    for sid, employee, old in c.execute(
+        "select successor,employee,predecessor from employee_handoffs where successor is not null"
+    ):
+        predecessors.add(old)
         if sid in primary and not prev.get(sid, {}).get("override"):
             choices[sid] = employee
-    return choices
+    return choices, predecessors
 
 
-def schedule(agents, primary, team, prev, predictions, now, handoffs):
+def schedule(agents, primary, team, prev, predictions, now, handoffs, predecessors):
     # A parent must remain available for its intern's closing trip.
     mentors = {
         (a["provider"], a.get("mentorId"))
@@ -464,7 +468,11 @@ def schedule(agents, primary, team, prev, predictions, now, handoffs):
             or (a["provider"], a["id"]) in mentors
             or (
                 a["state"] == "idle"
-                and a.get("health", {}).get("signal") in ("user", "possible_reply")
+                and (
+                    a.get("health", {}).get("signal") in ("user", "possible_reply")
+                    # A verified handoff gives the employee to the successor.
+                    or (a["provider"] == "Codex" and sid not in predecessors)
+                )
             )
         )
         linked = team.get(handoffs.get(sid))
@@ -915,8 +923,8 @@ class Workforce:
             self.cache.update(zip(missing, infer([titles[k] for k in missing])))
         if len(self.cache) > 1024:
             self.cache = {k: self.cache[k] for k in titles if k in self.cache}
-        handoffs = handoff_choices(c, primary, prev, now)
-        choices, occupied = schedule(agents, primary, team, prev, self.cache, now, handoffs)
+        handoffs, predecessors = handoff_choices(c, primary, prev, now)
+        choices, occupied = schedule(agents, primary, team, prev, self.cache, now, handoffs, predecessors)
         assign(c, primary, prev, team, choices, occupied, now)
         released = set()
         for sid, old in prev.items():

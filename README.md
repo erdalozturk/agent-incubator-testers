@@ -1,10 +1,10 @@
-# Incubator · 1.0.0 RC4
+# Incubator · 1.0.0 RC5
 
 Watch your local Codex and Claude Code sessions work in a pixel-art office. Give each coworker a desk, follow a busy afternoon in replay, and see who becomes friends over coffee.
 
-**[Download RC4 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4.1/Incubator-1.0.0-RC4-r2.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4.1/Incubator-1.0.0-RC4-r2.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
+**[Download RC5 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5/Incubator-1.0.0-RC5.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5/Incubator-1.0.0-RC5.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
 
-**Windows launcher fix** — If you saw “office.ps1 is not digitally signed”, download the **r2** ZIP above. Extract it into a new folder and double-click **Start Incubator.cmd**. Your existing RC4 tester profile carries over. Leave your PowerShell settings unchanged.
+**Already using RC4?** Stop the old office first using **Stop Incubator.cmd** on Windows or `sh ./stop.sh` on macOS and Linux. Closing the browser leaves the old version running. Extract RC5 into a new folder, start it there and refresh the office tab. Your tester profile carries over automatically. RC5 includes the Windows launcher fix.
 
 ![A sample Incubator office with fictional coworkers, desks, a cat and a balcony](docs/office.png)
 
@@ -27,6 +27,14 @@ If your browser doesn't open, visit **[127.0.0.1:8774](http://127.0.0.1:8774/)**
 2. If you use Codex or Claude Code, connect a source in Settings and try a small task in a sample project. Watch a desk come to life.
 3. Open **Workforce** and decorate a desk. Try **Office replay**. Stop and reopen Incubator to check your choices survived.
 
+## Testing Codex
+
+Start a local Codex task before opening Incubator. Under **Office settings → Sessions**, select **Codex** and save. **Detected** means Incubator found the local database. Allow a few refreshes for the log scan, then search the roster for **Codex** with **All projects** selected.
+
+Recent work appears as **Working**. Primary sessions keep a desk in both Persistent and Flex after a turn ends. They go **Idle** immediately on completion or after five quiet minutes. New work returns them to **Working**. They move to **History** 30 minutes after the last work or turn end. Idle time adds no worked hours. Interns still leave after their assignments.
+
+Incubator checks up to 12 unarchived primary threads updated in the past 72 hours. It infers activity from local turn logs. A thread can appear in History if its log is unavailable or lacks recent turn events.
+
 ## Privacy and feedback
 
 Each tester gets a separate local office profile. Connecting a source allows Incubator to read real session metadata, parts of logs and Git history. The office can store task titles, project names, activity and replays. Manager can start work and Janitor can change files with your approval. Use a test project and keep the local address private.
@@ -35,6 +43,6 @@ Each tester gets a separate local office profile. Connecting a source allows Inc
 
 ## About this build
 
-This is the fourth release candidate. The dashboard displays 1.0.0. Windows x64 and Ubuntu x64 under WSL2 passed local installation tests. Feedback from macOS and ARM64 testers is especially helpful. This standalone build has automatic update and price checks turned off. Use the top-level launchers for the tester profile. The bundled app also contains files for the separate plugin distribution.
+This is the fifth release candidate. The dashboard displays 1.0.0. Feedback from macOS and ARM64 testers is especially helpful. This standalone build has automatic update and price checks turned off. Use the top-level launchers for the tester profile. The bundled app also contains files for the separate plugin distribution.
 
 Incubator is available under the [MIT license](LICENSE). Bundled dependencies retain their [own notices](app/THIRD-PARTY-NOTICES.txt), including the [DM Sans font license](app/dist/DM-Sans-license.txt).

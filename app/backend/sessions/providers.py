@@ -380,6 +380,23 @@ def codex_archived(ident):
     return None
 
 
+def codex_presence(health, now, updated, intern):
+    """Derive presence from the log, even on the first scan of an existing turn."""
+    active = health.pop("working_at", 0)
+    if active and 0 <= now - active < session_health.CODEX_ACTIVE_SECONDS:
+        health["state_since"] = health["turn_start"] or active
+        return "busy", active, "Working inferred from recent Codex turn activity"
+
+    # An explicit end clears working_at. Otherwise the turn went quiet at
+    # the working timeout. Neither a rename nor a token update renews a desk.
+    last = active or health.get("completed_at") or health["turn_end"]
+    if (not intern and not health["index_error"] and last
+            and 0 <= now - last < session_health.CODEX_DESK_SECONDS):
+        health["state_since"] = last + session_health.CODEX_ACTIVE_SECONDS if active else last
+        return "idle", last, "Idle inferred from recent Codex turn activity"
+    return "recent", updated, "Codex history · no active turn detected"
+
+
 def read_codex(now, sessions, *, archived=None):
     result = []
     db = provider_home("Codex", HOME) / "state_5.sqlite"
@@ -456,12 +473,7 @@ def read_codex(now, sessions, *, archived=None):
                 reported_tokens=reported,
                 cwd=cwd,
             )
-            active = health.pop("working_at", 0)
-            working = bool(
-                active and 0 <= now - active < session_health.CODEX_ACTIVE_SECONDS
-            )
-            if working:
-                health["state_since"] = health["turn_start"] or active
+            state, observed, evidence = codex_presence(health, now, timestamp(updated), intern)
             result.append(
                 {
                     "health": health,
@@ -473,13 +485,9 @@ def read_codex(now, sessions, *, archived=None):
                     **({"session_name": display} if display else {}),
                     "task": (task or "Untitled task")[:170],
                     "task_match": task_match(task),
-                    "state": "busy" if working else "recent",
-                    "updated": active if working else timestamp(updated),
-                    "evidence": (
-                        "Working inferred from recent Codex turn activity"
-                        if working
-                        else "Codex history · no active turn detected"
-                    ),
+                    "state": state,
+                    "updated": observed,
+                    "evidence": evidence,
                 }
             )
     finally:

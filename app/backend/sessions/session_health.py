@@ -21,6 +21,7 @@ HOME = pathlib.Path.home()
 RATE = 4 * 1024 * 1024
 TAIL = 384 * 1024
 CODEX_ACTIVE_SECONDS = 300
+CODEX_DESK_SECONDS = 30 * 60
 CHILD_ACTIVE_SECONDS = 300
 PREFIX = 8192
 MAX_RECORD = 256 * 1024
@@ -261,8 +262,8 @@ def tail_info(path, provider, size, cwd="", child=None):
             k = p.get("type")
             # Long turns can push task_started out of the bounded tail.
             # Only structured agent work renews the activity window.
-            if kind == "response_item":
-                assistant = k == "message" and p.get("role") == "assistant"
+            if kind == "response_item" or (kind == "event_msg" and k == "agent_message"):
+                assistant = kind == "event_msg" or (k == "message" and p.get("role") == "assistant")
                 if assistant and p.get("phase") == "final_answer":
                     out["working_at"] = 0
                     out["completed_at"] = t

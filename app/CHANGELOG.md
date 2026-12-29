@@ -6,8 +6,8 @@
 - Preview and save a local backup. Restore a verified copy to a new folder from Settings or use the launcher’s restore command if your office cannot start.
 - Review or discard individual saved drafts in Manager, even after a session leaves. Export a local date range in Accounting with usage estimates and manual payments on separate CSV rows.
 - Follow each employee across sessions in History. Open a dossier, compare recorded hours and delegated work, or revisit a day in the journal.
-- Review a handover in Manager, edit the remaining tasks and choose a successor setup. Copy the brief or open a desktop draft on Windows. You decide when to send it.
-- Queue a handover request in Codex or copy one for Claude. Once a successor starts, review the original chat before deciding whether to archive it.
+- Primary Codex sessions keep their desks while idle for up to 30 minutes after the last turn activity, including work from before startup. Idle time adds no worked hours.
+- Review and edit a handover in Manager. Queue it in Codex, copy a brief or open a desktop draft on Windows. You decide when to send it and whether to archive the original chat after the successor starts.
 - Finishing or cancelling a staged refresh now removes its saved handover and session snapshot from this browser.
 - Compare observed tokens by hour, day, project, employee and model in Accounting. Review the rates behind each USD estimate and track manual payments and a monthly budget separately.
 - Accounting checks public price pages for relevant providers. Set INCUBATOR_NO_PRICE_CHECK=1 before starting to use offline rates only.
