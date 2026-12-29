@@ -2,7 +2,9 @@
 
 Watch your local Codex and Claude Code sessions work in a pixel-art office. Give each coworker a desk, follow a busy afternoon in replay, and see who becomes friends over coffee.
 
-**[Download RC4 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4/Incubator-1.0.0-RC4.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4/Incubator-1.0.0-RC4.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
+**[Download RC4 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4.1/Incubator-1.0.0-RC4-r2.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.4.1/Incubator-1.0.0-RC4-r2.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
+
+**Windows launcher fix** — If you saw “office.ps1 is not digitally signed”, download the **r2** ZIP above. Extract it into a new folder and double-click **Start Incubator.cmd**. Your existing RC4 tester profile carries over. Leave your PowerShell settings unchanged.
 
 ![A sample Incubator office with fictional coworkers, desks, a cat and a balcony](docs/office.png)
 

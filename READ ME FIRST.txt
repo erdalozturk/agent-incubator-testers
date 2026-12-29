@@ -1,13 +1,14 @@
-INCUBATOR   /   1.0.0 RC4   /   PUBLIC PLAYTEST
+INCUBATOR   /   1.0.0 RC4   /   PUBLIC PLAYTEST   /   LAUNCHER REVISION 2
 
-Extract the entire ZIP to a folder on your computer. Keep the app folder
+Extract the entire ZIP into a new folder. Keep the app and windows folders
 beside the launchers. No GitHub access, plugin installation or API key is
 needed. The app shows version 1.0.0 internally. This is candidate 4.
 
 WINDOWS
 Double-click Start Incubator.cmd. To shut down, use Stop Incubator.cmd.
-If Windows blocks a script, check the archive with the sender. Please
-report the error instead of changing your system security settings.
+The new launchers use Python directly. If the previous download showed
+an unsigned office.ps1 error, use the new folder and leave PowerShell
+settings unchanged. Your existing RC4 tester profile carries over.
 
 MACOS AND LINUX
 In Terminal, change to this folder and run sh ./start.sh
