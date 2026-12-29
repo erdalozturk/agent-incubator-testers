@@ -1,6 +1,17 @@
 """Local, bounded diagnostics. Never format exception values, paths or tracebacks."""
 import logging
+from enum import IntEnum
 from logging.handlers import RotatingFileHandler
+
+
+class StartupFailure(IntEnum):
+    """Only these exit codes cross from the detached server to its launcher."""
+
+    PROFILE = 40
+    LISTEN = 41
+    DATABASE = 42
+    STORAGE = 43
+    SETTINGS = 44
 
 
 class Diagnostics:

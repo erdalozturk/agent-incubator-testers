@@ -1,10 +1,10 @@
-# Incubator · 1.0.0 RC5
+# Incubator · 1.0.0 RC5 r2
 
 Watch your local Codex and Claude Code sessions work in a pixel-art office. Give each coworker a desk, follow a busy afternoon in replay, and see who becomes friends over coffee.
 
-**[Download RC5 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5/Incubator-1.0.0-RC5.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5/Incubator-1.0.0-RC5.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
+**[Download RC5 r2 for Windows, macOS and Linux](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5.1/Incubator-1.0.0-RC5-r2.zip)** · [Checksum](https://github.com/erdalozturk/agent-incubator-testers/releases/download/v1.0.0-rc.5.1/Incubator-1.0.0-RC5-r2.zip.sha256) · [Report a problem](https://github.com/erdalozturk/agent-incubator-testers/issues/new)
 
-**Already using RC4?** Stop the old office first using **Stop Incubator.cmd** on Windows or `sh ./stop.sh` on macOS and Linux. Closing the browser leaves the old version running. Extract RC5 into a new folder, start it there and refresh the office tab. Your tester profile carries over automatically. RC5 includes the Windows launcher fix.
+**Already using RC4 or RC5?** Stop the old office first using **Stop Incubator.cmd** on Windows or `sh ./stop.sh` on macOS and Linux. Closing the browser leaves the old version running. Extract RC5 r2 into a new folder, start it there and refresh the office tab. Your tester profile carries over automatically. If the old launcher failed to close, restart the computer once before starting RC5 r2.
 
 ![A sample Incubator office with fictional coworkers, desks, a cat and a balcony](docs/office.png)
 
@@ -20,6 +20,17 @@ Extract the **whole ZIP** to a folder you can keep. Run the launcher next to **R
 The first launch may take a few minutes. It downloads missing Python and Node.js runtimes and, on Windows, Git. Downloads are checked against pinned SHA-256 hashes. macOS and Linux need curl, tar and sha256sum or shasum for Python setup.
 
 If your browser doesn't open, visit **[127.0.0.1:8774](http://127.0.0.1:8774/)** on the same computer. Closing a tab leaves the recorder running. Use **Stop** to shut it down. After a reboot, use **Start** again.
+
+## If startup fails
+
+RC5 r2 waits up to 30 seconds for a previous office to release the profile. It keeps the same local address and saved data. If startup still fails, check the message in the launcher.
+
+- **Profile is locked** means another copy may still be closing. Restart the computer, then start only the new copy.
+- **Cannot listen on port 8774** means the local address is unavailable. Check whether another application uses that port.
+- **Office database or file error** means Incubator could not open the saved office. Keep your profile and backups intact. Check free space and folder permissions.
+- **Startup is taking longer than expected** means the office may still be opening. Wait a minute and run Start again.
+
+If it still fails, report the error line and your operating system. Remove any personal details. Never share the contents of server.json or your office data.
 
 ## A five-minute playtest
 

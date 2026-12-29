@@ -12,6 +12,14 @@ from backend.platform.office_config import DATA, read_profile, validate, write_j
 from backend import app
 
 
+class ProfileLocked(OSError):
+    pass
+
+
+class ListenError(OSError):
+    pass
+
+
 @contextmanager
 def office_lock():
     """Keep concurrent launches from writing two recordings to one profile."""
@@ -27,12 +35,18 @@ def office_lock():
 
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
-            raise OSError("This office is already in use or cannot be locked.") from exc
+            raise ProfileLocked("This office is already in use or cannot be locked.") from exc
         yield
 
 
 class OfficeServer(ThreadingHTTPServer):
     """One office per local account. A new install starts without a recorder."""
+
+    def server_bind(self):
+        try:
+            super().server_bind()
+        except OSError as exc:
+            raise ListenError(f"Cannot listen on port {self.server_address[1]}.") from exc
 
     def __init__(self, address):
         self.settings = DATA / "office.json"

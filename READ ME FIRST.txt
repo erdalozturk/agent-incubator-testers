@@ -1,13 +1,13 @@
-INCUBATOR   /   1.0.0 RC5   /   PUBLIC PLAYTEST
+INCUBATOR   /   1.0.0 RC5 r2   /   PUBLIC PLAYTEST
 
 Extract the entire ZIP into a new folder. Keep the app and windows folders
 beside the launchers. No GitHub access, plugin installation or API key is
 needed. The app shows version 1.0.0 internally. This is candidate 5.
 
-UPDATING FROM RC4
+UPDATING FROM RC4 OR RC5
 Stop the old office first using its Stop launcher. Closing the browser
-leaves the old version running. Start RC5 from its new folder and refresh
-the tab. Your RC4 tester profile carries over at the same address.
+leaves the old version running. Start RC5 r2 from its new folder, then
+refresh the tab. Your tester profile carries over at the same address.
 
 WINDOWS
 Double-click Start Incubator.cmd. To shut down, use Stop Incubator.cmd.
@@ -34,6 +34,13 @@ TRY IT
    Watch the desk, open Workforce and try a decoration or shared break.
 3. Check the replay, then stop and start again. Did your choices survive?
 
+STARTUP HELP
+Allow up to 30 seconds for the previous office to finish closing.
+If the profile stays locked, restart the PC and start only this copy.
+If port 8774 is unavailable, check whether another app is using it.
+For file or database errors, check free space and folder permissions.
+Keep your office data and backups intact. Never share server.json.
+
 CODEX DESKS
 Enable Codex in Office settings > Sessions and allow a few refreshes.
 Try a local task already running at startup. Search for Codex under All
@@ -59,7 +66,7 @@ Some preferences also live in your browser. Keep using the same browser.
 
 FEEDBACK
 Open an issue with your OS, browser, what you tried,
-what you expected and what happened. Include RC5 in your report.
+what you expected and what happened. Include RC5 r2 in your report.
 Please redact private text in screenshots. Do not send logs or backups.
 
 https://github.com/erdalozturk/agent-incubator-testers/issues

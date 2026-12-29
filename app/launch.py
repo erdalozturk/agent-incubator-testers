@@ -11,6 +11,7 @@ from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 
 from backend.platform.office_config import DATA, HOST, PORT, read_profile
+from backend.platform.diagnostics import StartupFailure
 from backend.setup.runtime import prepare
 
 ROOT = Path(__file__).resolve().parent
@@ -57,9 +58,56 @@ def start(port):
     prepare()
     # Windows keeps a process's working directory open. Keep both the
     # server and its recorder out of the versioned client cache during upgrades.
-    DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
-    process = subprocess.Popen(
-        [sys.executable, "-B", str(ROOT / "incubator.py"), "--port", str(port)],
+    try:
+        DATA.mkdir(mode=0o700, parents=True, exist_ok=True)
+    except OSError:
+        raise SystemExit("Cannot create the office profile. Check folder permissions and free space.") from None
+    deadline = time.monotonic() + 30
+    retry = 0.5
+    while True:
+        try:
+            process = spawn(port)
+        except OSError as exc:
+            raise SystemExit(f"Cannot launch the office process (system error {exc.errno}).") from None
+        while process.poll() is None:
+            if info := running():
+                return info
+            if time.monotonic() >= deadline:
+                raise SystemExit(
+                    "Startup is taking longer than expected. Wait a minute and run Start again."
+                )
+            time.sleep(0.1)
+        if info := running():
+            return info
+        code = process.returncode
+        # Older releases can report Stop before the recorder releases its lock.
+        # Retry only that failure, never a database error or a port collision.
+        if code != StartupFailure.PROFILE or time.monotonic() + retry >= deadline:
+            break
+        if retry == 0.5:
+            print("Waiting for the previous office to close...", flush=True)
+        time.sleep(retry)
+        retry = min(3, retry * 2)
+        if info := running():
+            return info
+
+    messages = {
+        StartupFailure.PROFILE: "Office profile is locked. Stop the previous office or restart the computer.",
+        StartupFailure.LISTEN: (
+            f"Cannot listen on port {port}. Another app may be using it or the system may have reserved it."
+        ),
+        StartupFailure.DATABASE: (
+            "Cannot open the office database. Keep your profile and backups. Check free space and file access."
+        ),
+        StartupFailure.STORAGE: "Cannot access local office files. Check free space and folder permissions.",
+        StartupFailure.SETTINGS: "Cannot load office data. Keep your profile and check your settings or backups.",
+    }
+    raise SystemExit(messages.get(code, f"Office startup failed (exit code {code}). Please report this code."))
+
+
+def spawn(port):
+    return subprocess.Popen(
+        [sys.executable, "-B", str(ROOT / "incubator.py"), "--port", str(port), "--background"],
         cwd=DATA,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
@@ -67,16 +115,6 @@ def start(port):
         start_new_session=os.name != "nt",
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
         | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0),
-    )
-    for _ in range(100):
-        if info := running():
-            return info
-        if process.poll() is not None:
-            break
-        time.sleep(0.1)
-    raise SystemExit(
-        f"Could not start Incubator. Check port {port} or use --port with another port. "
-        "Run python -B incubator.py in the plugin folder for diagnostics."
     )
 
 
@@ -96,12 +134,12 @@ def stop(info):
             raise SystemExit("Stop declined. Check the running installation.")
     finally:
         conn.close()
-    for _ in range(60):
+    for _ in range(300):
         if not (DATA / "server.json").exists():
             print("Incubator stopped.")
             return
         time.sleep(0.1)
-    raise SystemExit("Stop requested. Run launch.py status to check again.")
+    raise SystemExit("Stop requested. The office is still closing. Wait before starting again.")
 
 
 def restore():
