@@ -1,0 +1,110 @@
+{
+  "teams": [
+    [
+      "dev",
+      "Developer",
+      "DEVELOPERS",
+      "#88cff4",
+      "#445b81"
+    ],
+    [
+      "design",
+      "Designer",
+      "DESIGNERS",
+      "#f4ba71",
+      "#955350"
+    ],
+    [
+      "analyst",
+      "Analyst",
+      "ANALYSTS",
+      "#a3dfa1",
+      "#356865"
+    ],
+    [
+      "manager",
+      "Manager",
+      "MANAGERS",
+      "#cea1f5",
+      "#655183"
+    ],
+    [
+      "flex",
+      "Unclassified",
+      "UNASSIGNED",
+      "#b8c0bb",
+      "#555771"
+    ],
+    [
+      "art",
+      "Artist",
+      "ARTISTS",
+      "#ffa696",
+      "#85465b"
+    ],
+    [
+      "animation",
+      "Animator",
+      "ANIMATORS",
+      "#fabbda",
+      "#794d75"
+    ],
+    [
+      "audio",
+      "Audio designer",
+      "AUDIO",
+      "#f6ce77",
+      "#77603b"
+    ],
+    [
+      "qa",
+      "QA engineer",
+      "QUALITY ASSURANCE",
+      "#b4e696",
+      "#426352"
+    ],
+    [
+      "ops",
+      "DevOps engineer",
+      "OPERATIONS",
+      "#72ded8",
+      "#345c69"
+    ],
+    [
+      "writer",
+      "Writer",
+      "WRITERS",
+      "#ffb884",
+      "#824f47"
+    ],
+    [
+      "research",
+      "Researcher",
+      "RESEARCH",
+      "#92cffe",
+      "#394e79"
+    ],
+    [
+      "security",
+      "Security engineer",
+      "SECURITY",
+      "#e6add7",
+      "#564265"
+    ],
+    [
+      "game",
+      "Game designer",
+      "GAME DESIGN",
+      "#d4c592",
+      "#716143"
+    ],
+    [
+      "tools",
+      "Tools engineer",
+      "TOOLS",
+      "#b4baff",
+      "#485382"
+    ]
+  ],
+  "seatBlock": 1000
+}

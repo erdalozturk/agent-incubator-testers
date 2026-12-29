@@ -1,0 +1,43 @@
+{
+  "layout": {
+    "flex": 0,
+    "persistent": 1
+  },
+  "breed": {
+    "Original": 0,
+    "British Shorthair": 1,
+    "Scottish Fold": 2,
+    "Persian": 3,
+    "Siamese": 4,
+    "Maine Coon": 5
+  },
+  "coat": {
+    "White": 0,
+    "Cream": 1,
+    "Black": 2,
+    "Grey": 3,
+    "Tuxedo": 4,
+    "Orange Tabby": 5,
+    "Calico": 6
+  },
+  "eyes": {
+    "Green": 0,
+    "Blue": 1,
+    "Amber": 2,
+    "Copper": 3,
+    "Violet": 4,
+    "Blue & Amber": 5
+  },
+  "dogBreed": {
+    "Maltese": 0,
+    "Cocker Spaniel": 1,
+    "Golden Retriever": 2,
+    "Corgi": 3,
+    "Beagle": 4,
+    "Husky": 5,
+    "German Shepherd": 6,
+    "Dalmatian": 7,
+    "Chihuahua": 8,
+    "Pug": 9
+  }
+}

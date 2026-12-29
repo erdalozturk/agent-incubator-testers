@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "incubator",
+  "version": "1.0.0",
+  "description": "Turn local coding sessions into a personal pixel-art office.",
+  "author": { "name": "erdalozturk" },
+  "repository": "https://github.com/erdalozturk/agent-incubator",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/office/SKILL.md",
+      "interface": {
+        "displayName": "Incubator",
+        "shortDescription": "A pixel-art office for your local coding sessions",
+        "longDescription": "Choose Codex, Claude Code or both. Name your office, pick your pets and watch your team work on a local dashboard. Setup checks your tools and installs missing runtimes for this account.",
+        "developerName": "erdalozturk",
+        "category": "Productivity",
+        "brandColor": "#82E2B2",
+        "composerIcon": "./dist/sprout.svg",
+        "logo": "./dist/sprout.svg",
+        "defaultPrompt": [
+          "Open my Incubator office.",
+          "Check if my Incubator office is running.",
+          "Stop my Incubator office."
+        ]
+      }
+    }
+  }
+}

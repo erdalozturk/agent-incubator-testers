@@ -1,0 +1,170 @@
+{
+  "read": {
+    "operations": "read read_file list_directory list_files notebookread read_mcp_resource",
+    "station": [
+      "page",
+      "page",
+      "File read"
+    ]
+  },
+  "search": {
+    "operations": "grep glob search_files search_code file_search",
+    "station": [
+      "search",
+      "point",
+      "File search"
+    ]
+  },
+  "edit": {
+    "operations": "edit write multiedit notebookedit apply_patch write_file edit_file",
+    "station": [
+      "code",
+      "type",
+      "File edit"
+    ]
+  },
+  "web": {
+    "operations": "websearch webfetch web_search web_search_call web_run search_web",
+    "station": [
+      "compare",
+      "page",
+      "Web lookup"
+    ]
+  },
+  "image": {
+    "operations": "view_image imagegen image_gen image_generation_call generate_image",
+    "station": [
+      "landscape",
+      "pen",
+      "Image tool"
+    ]
+  },
+  "browser": {
+    "operations": "browser_click browser_navigate browser_snapshot take_screenshot",
+    "station": [
+      "layout",
+      "point",
+      "Browser tool"
+    ]
+  },
+  "audio": {
+    "operations": "generate_audio music_composition text_to_speech",
+    "station": [
+      "wave",
+      "mix",
+      "Audio tool"
+    ]
+  },
+  "plan": {
+    "operations": "todowrite update_plan taskcreate taskupdate enterplanmode exitplanmode",
+    "station": [
+      "board",
+      "point",
+      "Planning tool"
+    ]
+  },
+  "delegate": {
+    "operations": "agent task spawn_agent send_message sendmessage followup_task",
+    "station": [
+      "call",
+      "call",
+      "Agent coordination"
+    ]
+  },
+  "wait": {
+    "operations": "wait_agent wait_for_agent wait_for_task taskoutput",
+    "station": [
+      "network",
+      "point",
+      "Agent wait"
+    ]
+  },
+  "question": {
+    "operations": "askuserquestion ask_user_question request_user_input request_user_input_async",
+    "station": [
+      "notes",
+      "point",
+      "Input request"
+    ]
+  },
+  "test": {
+    "operations": "run_tests run_test",
+    "station": [
+      "checks",
+      "tap",
+      "Test command"
+    ]
+  },
+  "build": {
+    "operations": "run_build",
+    "station": [
+      "build",
+      "tap",
+      "Build command"
+    ]
+  },
+  "git": {
+    "operations": "",
+    "station": [
+      "nodes",
+      "point",
+      "Git command"
+    ]
+  },
+  "terminal": {
+    "operations": "",
+    "station": [
+      "shell",
+      "type",
+      "Shell command"
+    ]
+  },
+  "code": {
+    "operations": "",
+    "station": [
+      "code",
+      "type",
+      "Code execution"
+    ]
+  },
+  "execution_wait": {
+    "operations": "",
+    "station": [
+      "trace",
+      "dial",
+      "Execution wait"
+    ]
+  },
+  "poll": {
+    "operations": "write_stdin",
+    "station": [
+      "shell",
+      "type",
+      "Terminal input or poll"
+    ]
+  },
+  "recall": {
+    "operations": "mem_search work_state_read work_state_write",
+    "station": [
+      "page",
+      "page",
+      "Project memory"
+    ]
+  },
+  "message": {
+    "operations": "send_message_to_user_async",
+    "station": [
+      "call",
+      "call",
+      "User update"
+    ]
+  },
+  "tool": {
+    "operations": "",
+    "station": [
+      "trace",
+      "dial",
+      "Other tool"
+    ]
+  }
+}

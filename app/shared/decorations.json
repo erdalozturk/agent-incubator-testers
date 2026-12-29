@@ -1,0 +1,89 @@
+{
+  "finish": {
+    "Oak": "#e8a568",
+    "Maple": "#f6d7a6",
+    "Walnut": "#a56651",
+    "Rosewood": "#c77686",
+    "Cloud": "#d5dbea",
+    "Graphite": "#69657e"
+  },
+  "accent": {
+    "Classic": "#839cb3",
+    "Mint": "#65d6b0",
+    "Lagoon": "#55b9eb",
+    "Lilac": "#bf98f3",
+    "Berry": "#ec80a4",
+    "Honey": "#ffc665"
+  },
+  "items": {
+    "auto": "Role gear",
+    "plant": "Fern",
+    "lamp": "Lamp",
+    "books": "Books",
+    "mug": "Coffee",
+    "bloom": "Flowers",
+    "cat": "Lucky cat",
+    "tank": "Fish tank",
+    "castle": "Castle",
+    "clear": "Empty"
+  },
+  "carpets": {
+    "Original": [],
+    "Lagoon": [
+      "#245c67",
+      "#80dccc"
+    ],
+    "Orchid": [
+      "#604575",
+      "#d9adff"
+    ],
+    "Amber": [
+      "#925534",
+      "#ffc675"
+    ],
+    "Forest": [
+      "#305e4a",
+      "#a7dc86"
+    ],
+    "Berry": [
+      "#83415d",
+      "#ffabc0"
+    ],
+    "Midnight": [
+      "#303959",
+      "#93abf7"
+    ]
+  },
+  "patterns": [
+    "Plain",
+    "Cross stitch",
+    "Diamonds",
+    "Herringbone",
+    "Plaid",
+    "Daisies",
+    "Stars",
+    "Waves",
+    "Terrazzo"
+  ],
+  "garlands": [
+    "None",
+    "Ivy",
+    "Lanterns",
+    "Bunting"
+  ],
+  "decorations": [
+    "None",
+    "Palm",
+    "Bonsai",
+    "Ivy",
+    "Orchids",
+    "Aquarium",
+    "Globe",
+    "Lanterns",
+    "Arcade",
+    "Library",
+    "Stereo",
+    "Trophy",
+    "Bunting"
+  ]
+}

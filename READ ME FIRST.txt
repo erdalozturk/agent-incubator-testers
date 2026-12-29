@@ -1,0 +1,53 @@
+INCUBATOR   /   1.0.0 RC4   /   PUBLIC PLAYTEST
+
+Extract the entire ZIP to a folder on your computer. Keep the app folder
+beside the launchers. No GitHub access, plugin installation or API key is
+needed. The app shows version 1.0.0 internally. This is candidate 4.
+
+WINDOWS
+Double-click Start Incubator.cmd. To shut down, use Stop Incubator.cmd.
+If Windows blocks a script, check the archive with the sender. Please
+report the error instead of changing your system security settings.
+
+MACOS AND LINUX
+In Terminal, change to this folder and run sh ./start.sh
+To shut down, run sh ./stop.sh
+First launch may need curl, tar and sha256sum or shasum.
+
+FIRST LAUNCH
+Missing Python and Node runtimes are downloaded and verified on first use.
+Windows also prepares Git if needed. Allow a few minutes. If the browser
+doesn't open, visit http://127.0.0.1:8774/ on this computer.
+Closing the tab leaves the local recorder running. Use Stop to exit.
+After a reboot, use Start again. Keep this folder while you are testing.
+
+TRY IT
+1. Name your office, choose Persistent and add a pet. Choose neither
+   session source to explore first. You can connect sources in Settings.
+2. If comfortable, connect Codex or Claude Code and run a sample task.
+   Watch the desk, open Workforce and try a decoration or shared break.
+3. Check the replay, then stop and start again. Did your choices survive?
+
+PRIVACY
+This build uses its own office and browser address. Selecting sources
+allows reading real local task metadata, parts of logs and Git history.
+Project names, activity and replays can be saved. Use test projects.
+Manager actions can start real work and Janitor can change real files.
+Avoid cleanup, handovers and archive actions on important work.
+Keep this address local. Automatic update and price checks are off.
+
+Profile locations
+  Windows   %LOCALAPPDATA%\AgentIncubator-RC4
+  macOS     ~/Library/Application Support/AgentIncubator-RC4
+  Linux     ~/.local/share/agent-incubator-rc4
+Some preferences also live in your browser. Keep using the same browser.
+
+FEEDBACK
+Open an issue with your OS, browser, what you tried,
+what you expected and what happened. Include RC4 in your report.
+Please redact private text in screenshots. Do not send logs or backups.
+
+https://github.com/erdalozturk/agent-incubator-testers/issues
+
+Incubator is released under the MIT license. See LICENSE and the bundled
+app/THIRD-PARTY-NOTICES.txt and app/dist/DM-Sans-license.txt.

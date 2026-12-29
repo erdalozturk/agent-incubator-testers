@@ -1,0 +1,71 @@
+[
+  {
+    "id": "engineering",
+    "name": "Engineering",
+    "x": 36,
+    "y": 145,
+    "col": "#40587b",
+    "trim": "#8edaff",
+    "roles": [
+      "dev",
+      "dev",
+      "dev",
+      "dev",
+      "ops",
+      "security",
+      "qa"
+    ]
+  },
+  {
+    "id": "creative",
+    "name": "Art & animation",
+    "x": 640,
+    "y": 145,
+    "col": "#884a63",
+    "trim": "#ffb79b",
+    "roles": [
+      "art",
+      "art",
+      "art",
+      "art",
+      "art",
+      "animation",
+      "animation"
+    ]
+  },
+  {
+    "id": "sound",
+    "name": "Design & sound",
+    "x": 36,
+    "y": 485,
+    "col": "#895047",
+    "trim": "#ffca7b",
+    "roles": [
+      "design",
+      "design",
+      "game",
+      null,
+      "writer",
+      null,
+      null,
+      "audio"
+    ]
+  },
+  {
+    "id": "production",
+    "name": "Production & research",
+    "x": 640,
+    "y": 485,
+    "col": "#584d7b",
+    "trim": "#d6b3ff",
+    "roles": [
+      "manager",
+      "manager",
+      "manager",
+      null,
+      "analyst",
+      "analyst",
+      "research"
+    ]
+  }
+]

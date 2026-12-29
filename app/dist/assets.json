@@ -1,0 +1,33 @@
+{
+  "client/src/app/shell/Dashboard.tsx": {
+    "file": "assets/Dashboard-B1LKEKLS.js",
+    "name": "Dashboard",
+    "src": "client/src/app/shell/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/Dashboard-BOEDFKhx.css"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-CSlaoNlt.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "client/src/app/shell/Dashboard.tsx"
+    ],
+    "css": [
+      "assets/index-B0O6eQeJ.css"
+    ],
+    "assets": [
+      "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2"
+    ]
+  },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"
+  }
+}

@@ -1,0 +1,6 @@
+[
+  "Prepare a handover for your current assignment. Finish only the current safe unit of work. Do not expand scope or interrupt live work. Leave unrelated changes intact. If appropriate and already authorized, save completed changes in a scoped conventional commit. Do not push or claim publication without separate approval.",
+  "Cover the goal, completed changes and paths, verified tests and results, commit or PR references if they exist, blockers, approved decisions and constraints, and concrete next steps. Omit secrets and private logs.",
+  "Reply with only one JSON object. Use \"document\" for the Markdown handover, \"remaining\" for an array of up to 50 tasks, and \"requestId\" for the exact value below. Each task must have \"task\", \"complexity\", \"uncertainty\" and \"scopeRisk\". Rate each factor \"low\", \"medium\" or \"high\" and explain ratings in the document. Use an empty array if finished.",
+  "Incubator requestId = {ref}"
+]

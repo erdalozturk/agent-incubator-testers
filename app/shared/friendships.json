@@ -1,0 +1,124 @@
+{
+  "cat": {
+    "pet": 2,
+    "pour": 3,
+    "lap": 1,
+    "attention": 0,
+    "follow": 0
+  },
+  "dog": {
+    "scratch": 2,
+    "shake": 1
+  },
+  "maximum": 12,
+  "step": 28800,
+  "pairGain": 2,
+  "games": {
+    "rally": {
+      "points": 0,
+      "title": "Ball game",
+      "verb": "Playing ball with",
+      "duration": 6400
+    },
+    "boop": {
+      "points": 2,
+      "title": "Nose touches",
+      "verb": "Touching noses with",
+      "duration": 5100
+    },
+    "highFive": {
+      "points": 4,
+      "title": "High fives",
+      "verb": "High-fiving",
+      "duration": 5600
+    },
+    "butterfly": {
+      "points": 8,
+      "title": "Butterfly chase",
+      "verb": "Chasing a butterfly with",
+      "duration": 7600
+    },
+    "snuggle": {
+      "points": 12,
+      "title": "Shared naps",
+      "verb": "Napping with",
+      "duration": 11000
+    }
+  },
+  "warmup": [
+    "rally",
+    "boop",
+    "highFive",
+    "rally",
+    "butterfly",
+    "boop"
+  ],
+  "rotation": [
+    "snuggle",
+    "highFive",
+    "butterfly",
+    "rally",
+    "boop"
+  ],
+  "activities": {
+    "coffee": {
+      "like": "Coffee",
+      "label": "Coffee tasting"
+    },
+    "books": {
+      "like": "Books",
+      "label": "Book club"
+    },
+    "cards": {
+      "like": "Card games",
+      "label": "Card game"
+    },
+    "sketch": {
+      "like": "Drawing",
+      "label": "Sketch swap"
+    },
+    "trivia": {
+      "like": "Puzzles",
+      "label": "Team trivia"
+    }
+  },
+  "tasteOrder": [
+    "coffee",
+    "sketch",
+    "books",
+    "trivia",
+    "cards"
+  ],
+  "moments": [
+    {
+      "points": 2,
+      "id": "wave",
+      "weight": 2,
+      "label": "Friendly wave"
+    },
+    {
+      "points": 4,
+      "id": "five",
+      "weight": 2,
+      "label": "High five"
+    },
+    {
+      "points": 6,
+      "id": "plane",
+      "weight": 2,
+      "label": "Paper plane"
+    },
+    {
+      "points": 8,
+      "id": "dance",
+      "weight": 1,
+      "label": "Dance duo"
+    },
+    {
+      "points": 12,
+      "id": "selfie",
+      "weight": 1,
+      "label": "Best-friend selfie"
+    }
+  ]
+}

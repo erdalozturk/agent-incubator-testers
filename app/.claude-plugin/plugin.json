@@ -1,0 +1,7 @@
+{
+  "name": "incubator",
+  "version": "1.0.0",
+  "description": "Turn local coding sessions into a personal pixel-art office.",
+  "author": { "name": "erdalozturk" },
+  "repository": "https://github.com/erdalozturk/agent-incubator"
+}

@@ -1,0 +1,4 @@
+* -text
+*.png binary
+*.woff2 binary
+app/dist/** linguist-generated=true
